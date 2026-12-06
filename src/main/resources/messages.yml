@@ -61,6 +61,7 @@ cancel-reason-combat: '&f%player% &#FF6B6Bvào combat'
 cancel-reason-quit: '&f%player% &#FF6B6Bđã thoát game'
 cancel-reason-dead: '&f%player% &#FF6B6Bđã chết'
 cancel-reason-admin: '&#FF6B6Bbị admin dừng'
+cancel-reason-stop: '&#FF6B6Bserver đang tắt'
 cancel-reason-surrender: '&f%player% &#FF6B6Bđã đầu hàng'
 fight-start: '&#7CFC9A✔ Bắt đầu! Hạ &f%player% &#7CFC9Atrong &f%time% &#7CFC9Ađể thắng'
 fight-start-title:
@@ -79,6 +80,8 @@ broadcast-win-surrender: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% 
 broadcast-win-quit: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%loser% thoát game)'
 # %player1% %player2% %time%
 broadcast-draw: '&#BFC7D5(!) Trận duel giữa &f%player1% &#BFC7D5và &f%player2% &#BFC7D5hoà sau &f%time% &#BFC7D5vì không ai hạ được ai'
+# server tắt / restart giữa trận. %player1% %player2% %time%
+broadcast-draw-stop: '&#BFC7D5(!) Trận duel giữa &f%player1% &#BFC7D5và &f%player2% &#BFC7D5hoà sau &f%time% &#BFC7D5vì server tắt'
 
 # ---------------------------------------------------------------- kết quả (cho người đấu)
 win-title:
@@ -96,7 +99,7 @@ draw-title:
 returned: '&#7CFC9A✔ Đã về chỗ cũ, đồ và máu được trả lại như trước trận'
 admin-stopped: '&#FFD166(!) Trận đã bị admin dừng, không tính thắng thua'
 # vào lại game sau khi server tắt giữa trận / giữa lúc xem
-restored-join: '&#7CFC9A✔ Trận / lúc xem trước đó đã bị gián đoạn, bạn đã được trả về chỗ cũ'
+restored-join: '&#7CFC9A✔ Trận duel / lúc xem trận bị dừng vì server tắt (trận tính hoà). Bạn đã được trả về chỗ cũ với đồ như trước trận'
 
 # ---------------------------------------------------------------- xem trận
 spec-none: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông ở trong trận nào'

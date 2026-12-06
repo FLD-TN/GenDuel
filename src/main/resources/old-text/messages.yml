@@ -8,3 +8,4 @@ help:
   - '&f/duel spec <người chơi> &7- xem trận của người đó'
   - '&f/duel leave &7- thoát xem trận'
   - '&f/duel toggle &7- bật / tắt nhận lời mời'
+restored-join: '&#7CFC9A✔ Trận / lúc xem trước đó đã bị gián đoạn, bạn đã được trả về chỗ cũ'

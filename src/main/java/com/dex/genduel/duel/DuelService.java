@@ -546,15 +546,42 @@ public final class DuelService {
         else finish(m);
     }
 
-    /** Plugin off: everyone back now, no results. */
+    /**
+     * Plugin off (stop / restart / plugman): a running fight ends as a draw and everyone goes back now, so nobody is
+     * left in the arena or in spectator mode. A crash skips this: the restore files do it on the next join.
+     */
     public void shutdown() {
         if (ticker != null) ticker.cancel();
+        boolean bc = plugin.getConfig().getBoolean("broadcast.end", true);
         for (Match m : new ArrayList<>(matches.values())) {
-            if (m.state == Match.State.COUNTDOWN) cancelCountdown(m, "cancel-reason-admin", "");
-            else {
-                m.state = Match.State.ENDED;
-                finish(m);
+            if (m.state == Match.State.COUNTDOWN) {
+                cancelCountdown(m, "cancel-reason-stop", "");
+                continue;
             }
+            if (m.state == Match.State.FIGHT) {
+                String time = Times.words((System.currentTimeMillis() - m.fightStart) / 1000);
+                if (bc) broadcast("broadcast-draw-stop", "player1", m.nameA, "player2", m.nameB, "time", time);
+                for (UUID u : List.of(m.a, m.b)) {
+                    Player p = Bukkit.getPlayer(u);
+                    if (p != null) msg().title(p, "draw-title");
+                }
+            }
+            m.state = Match.State.ENDED;
+            finish(m);
+        }
+        // a loser restored next tick never got that tick: give it back now
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (fighting.containsKey(p.getUniqueId()) && !p.isDead()) restoreFighter(p, false);
+            if (watching.containsKey(p.getUniqueId())) leaveSpec(p, false);
+        }
+    }
+
+    /** Server going down: a fighter kicked now did not run away. */
+    private boolean stopping() {
+        try {
+            return Bukkit.isStopping();
+        } catch (NoSuchMethodError e) {
+            return false;
         }
     }
 
@@ -648,7 +675,10 @@ public final class DuelService {
             cancelCountdown(m, "cancel-reason-quit", p.getName());
             return;
         }
-        if (m.state == Match.State.FIGHT) end(m, m.other(id), End.QUIT);
+        if (m.state == Match.State.FIGHT) {
+            if (stopping()) shutdown(m);
+            else end(m, m.other(id), End.QUIT);
+        }
         if (p.isDead()) {
             // died for real and left on the death screen: the restore file gives everything back on the next join
             fighting.remove(id);
@@ -661,10 +691,25 @@ public final class DuelService {
         restoreFighter(p, false);
     }
 
+    /** One fight ends as a draw because the server stops (players kicked before the plugin is disabled). */
+    private void shutdown(Match m) {
+        if (m.state != Match.State.FIGHT) return;
+        m.state = Match.State.ENDED;
+        if (plugin.getConfig().getBoolean("broadcast.end", true)) {
+            broadcast("broadcast-draw-stop", "player1", m.nameA, "player2", m.nameB,
+                    "time", Times.words((System.currentTimeMillis() - m.fightStart) / 1000));
+        }
+        finish(m);
+    }
+
     /** A restore file left by a crash / stop: give it back. */
     public void join(Player p) {
         UUID id = p.getUniqueId();
-        if (busy(id) || !new File(restoreFolder(), id + ".yml").exists()) return;
+        if (busy(id)) return;
+        if (!new File(restoreFolder(), id + ".yml").exists()) {
+            unstick(p);
+            return;
+        }
         Snapshot s = Snapshot.load(restoreFolder(), id);
         if (s == null) return;
         moving.add(id);
@@ -675,6 +720,24 @@ public final class DuelService {
         }
         p.removeMetadata(META, plugin);
         Snapshot.delete(restoreFolder(), id);
+        msg().send(p, "restored-join");
+    }
+
+    /**
+     * Last guard: someone joining in the arena world in spectator mode with nothing to give back (file lost) is not
+     * left there - survival, at the main world's spawn. Staff with genduel.bypass are left alone.
+     */
+    private void unstick(Player p) {
+        String world = plugin.getConfig().getString("world", "Duel");
+        if (!p.getWorld().getName().equalsIgnoreCase(world) || p.getGameMode() != GameMode.SPECTATOR
+                || p.hasPermission("genduel.bypass")) return;
+        moving.add(p.getUniqueId());
+        try {
+            p.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());
+        } finally {
+            moving.remove(p.getUniqueId());
+        }
+        p.setGameMode(GameMode.SURVIVAL);
         msg().send(p, "restored-join");
     }
 }
