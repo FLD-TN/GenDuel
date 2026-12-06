@@ -33,13 +33,13 @@ public final class DuelCommand implements CommandExecutor, TabCompleter {
         }
         DuelService d = plugin.duels();
         if (a.length == 0) {
-            plugin.messages().send(p, "help");
+            help(p);
             return true;
         }
         String sub = a[0].toLowerCase(Locale.ROOT);
         String arg = a.length > 1 ? a[1] : null;
         switch (sub) {
-            case "help" -> plugin.messages().send(p, "help");
+            case "help" -> help(p);
             case "leave", "quit" -> d.leaveSpec(p, true);
             case "toggle" -> d.toggle(p);
             case "surrender", "dauhang", "ff", "giveup" -> d.surrender(p);
@@ -81,11 +81,17 @@ public final class DuelCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    private void help(Player p) {
+        if (plugin.duels().spectateOn()) plugin.messages().send(p, "help");
+        else plugin.messages().sendWithout(p, "help", List.of("/duel spec", "/duel leave"));
+    }
+
     @Override
     public List<String> onTabComplete(CommandSender s, Command cmd, String label, String[] a) {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
-            for (String x : SUBS) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
+            boolean spec = plugin.duels().spectateOn();
+            for (String x : SUBS) if ((spec || !(x.equals("spec") || x.equals("leave"))) && x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
             return out;
         }
         if (a.length == 2 && s instanceof Player p) {

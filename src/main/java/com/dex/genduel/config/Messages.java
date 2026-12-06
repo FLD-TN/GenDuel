@@ -37,6 +37,14 @@ public final class Messages {
         }
     }
 
+    /** A multi-line text without the lines holding {@code skip} (help without the spectate lines). */
+    public void sendWithout(CommandSender to, String key, List<String> skip) {
+        for (String line : yml.list(key)) {
+            if (line.isEmpty() || skip.stream().anyMatch(line::contains)) continue;
+            to.sendMessage(Text.color(line));
+        }
+    }
+
     /** One line with prefix, as a component (for buttons appended after it). */
     public Component line(String key, Object... kv) {
         String s = raw(key, kv);

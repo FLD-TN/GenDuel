@@ -105,6 +105,11 @@ public final class DuelService {
         return new ArrayList<>(matches.values());
     }
 
+    /** Spectating on (config spectate, off by default since 06/12/2026). */
+    public boolean spectateOn() {
+        return plugin.getConfig().getBoolean("spectate", false);
+    }
+
     public boolean invitesOff(UUID id) {
         return invitesOff.contains(id);
     }
@@ -383,12 +388,14 @@ public final class DuelService {
             p.playSound(p.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 0.6f, 1.2f);
         }
         if (plugin.getConfig().getBoolean("broadcast.start", true)) {
-            Component line = msg().line("broadcast-start", "player1", m.nameA, "player2", m.nameB, "arena", arena.name())
-                    .append(Component.text(" "))
-                    .append(msg().button("broadcast-spec-button", "broadcast-spec-hover", "/duel spec " + m.nameA,
-                            "player1", m.nameA, "player2", m.nameB));
+            Component line = msg().line("broadcast-start", "player1", m.nameA, "player2", m.nameB, "arena", arena.name());
+            if (spectateOn()) {
+                line = line.append(Component.text(" "))
+                        .append(msg().button("broadcast-spec-button", "broadcast-spec-hover", "/duel spec " + m.nameA,
+                                "player1", m.nameA, "player2", m.nameB));
+            }
             Bukkit.broadcast(line);
-            String hint = msg().raw("broadcast-spec-hint");
+            String hint = spectateOn() ? msg().raw("broadcast-spec-hint") : "";
             if (!hint.isEmpty()) Bukkit.broadcast(Text.component(hint));
         }
     }
@@ -588,6 +595,10 @@ public final class DuelService {
     // ------------------------------------------------------------------ spectators
 
     public void spec(Player me, Player target) {
+        if (!spectateOn()) {
+            msg().send(me, "spec-disabled");
+            return;
+        }
         Match m = fighting.get(target.getUniqueId());
         if (m == null || m.state != Match.State.FIGHT) {
             msg().send(me, "spec-none", "player", target.getName());

@@ -17,6 +17,9 @@ broadcast:
   start: true
   end: true
 
+# Cho xem trận (/duel spec, nút [Theo dõi] khi trận bắt đầu). false = tắt (tạm tắt 06/12/2026)
+spectate: false
+
 # Bossbar thời gian còn lại cho 2 người đấu và người xem
 bossbar: true
 
