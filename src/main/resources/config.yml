@@ -1,0 +1,42 @@
+# GenDuel - config.yml
+
+# World của các khu đấu (plugin tự load nếu chưa có world này)
+world: Duel
+
+# Lời mời hết hạn sau (giây)
+invite-expire-seconds: 300
+# Đếm ngược trước khi vào khu đấu (giây)
+countdown-seconds: 10
+# Thời gian tối đa 1 trận (giây). Hết giờ mà không ai chết = hoà
+max-duration-seconds: 900
+# Trận xong: người thắng + người xem ở lại khu bao lâu rồi mới về chỗ cũ (giây)
+end-return-delay-seconds: 3
+
+# Thông báo chat tổng khi trận bắt đầu / kết thúc
+broadcast:
+  start: true
+  end: true
+
+# Bossbar thời gian còn lại cho 2 người đấu và người xem
+bossbar: true
+
+# Khi đang đấu / đang xem chỉ dùng được các lệnh này (genduel.bypass dùng được hết)
+allowed-commands: [duel, msg, tell, w, m, r, reply, whisper, helpop, report]
+
+# Lớp chặn của world Duel (ngoài region của bạn). genduel.build bỏ qua lớp này
+protect:
+  block-break: true
+  block-place: true
+  buckets: true
+  # rương, lò, bàn chế tạo, cửa, nút, cần gạt, khung tranh, giá treo đồ...
+  interact: true
+  # dẫm ruộng, tấm nén, dây bẫy
+  physical: true
+  # nổ không phá block, lửa không lan, lá không rụng, block không cháy
+  explosions: true
+  fire: true
+  # mob không tự sinh trong world Duel
+  mob-spawn: true
+  # không vứt đồ trong world Duel (đồ được trả lại cuối trận nên không cho vứt / nhặt)
+  item-drop: true
+  item-pickup: true

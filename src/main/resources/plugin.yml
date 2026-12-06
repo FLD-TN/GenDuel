@@ -1,0 +1,32 @@
+name: GenDuel
+version: '${version}'
+main: com.dex.genduel.GenDuelPlugin
+api-version: '1.21'
+author: Dex
+description: Duel 1v1 cho GenPvP - mời / chấp nhận, nhiều khu đấu cùng lúc, xem trận, không mất đồ
+softdepend: [GenCore, GenCombat, GenClans, PlaceholderAPI, Multiverse-Core]
+
+commands:
+  duel:
+    description: Duel 1v1
+    usage: /duel <invite|accept|deny|cancel|spec|leave|toggle> [người chơi]
+    permission: genduel.use
+  genduel:
+    description: Quản lý GenDuel
+    usage: /genduel help
+    aliases: [gduel]
+    permission: genduel.admin
+
+permissions:
+  genduel.use:
+    description: Mời / nhận duel, xem trận
+    default: true
+  genduel.admin:
+    description: /genduel (khu đấu, dừng trận, tải lại)
+    default: op
+  genduel.build:
+    description: Xây / phá trong world Duel (staff sửa map)
+    default: op
+  genduel.bypass:
+    description: Dùng mọi lệnh khi đang đấu / đang xem
+    default: op

@@ -1,0 +1,113 @@
+# GenDuel - khu đấu. Quét sẵn từ map Duel: 12 khu, sàn y61, trần kính y85.
+# Mỗi khu = 1 trận. Sửa bằng /genduel arena ... trong game (hoặc sửa tay rồi /genduel reload).
+# region: góc thấp + góc cao (block, gồm cả 2 góc). Người đấu và người xem không ra khỏi vùng này.
+# spawn1 / spawn2: chỗ đứng 2 người chơi. spec: chỗ người xem vào. x y z yaw pitch
+arenas:
+  khu1:
+    name: 'Khu 1'
+    world: Duel
+    enabled: true
+    min: [1, 62, -1418]
+    max: [52, 84, -1323]
+    spawn1: [27.0, 62.0, -1407.5, 0.0, 0.0]
+    spawn2: [27.0, 62.0, -1331.5, 180.0, 0.0]
+    spec: [27.0, 72.0, -1370.0, 0.0, 45.0]
+  khu2:
+    name: 'Khu 2'
+    world: Duel
+    enabled: true
+    min: [141, 62, -1418]
+    max: [192, 84, -1323]
+    spawn1: [167.0, 62.0, -1407.5, 0.0, 0.0]
+    spawn2: [167.0, 62.0, -1331.5, 180.0, 0.0]
+    spec: [167.0, 72.0, -1370.0, 0.0, 45.0]
+  khu3:
+    name: 'Khu 3'
+    world: Duel
+    enabled: true
+    min: [281, 62, -1418]
+    max: [332, 84, -1323]
+    spawn1: [307.0, 62.0, -1407.5, 0.0, 0.0]
+    spawn2: [307.0, 62.0, -1331.5, 180.0, 0.0]
+    spec: [307.0, 72.0, -1370.0, 0.0, 45.0]
+  khu4:
+    name: 'Khu 4'
+    world: Duel
+    enabled: true
+    min: [1, 62, -1244]
+    max: [52, 84, -1149]
+    spawn1: [27.0, 62.0, -1233.5, 0.0, 0.0]
+    spawn2: [27.0, 62.0, -1157.5, 180.0, 0.0]
+    spec: [27.0, 72.0, -1196.0, 0.0, 45.0]
+  khu5:
+    name: 'Khu 5'
+    world: Duel
+    enabled: true
+    min: [141, 62, -1244]
+    max: [192, 84, -1149]
+    spawn1: [167.0, 62.0, -1233.5, 0.0, 0.0]
+    spawn2: [167.0, 62.0, -1157.5, 180.0, 0.0]
+    spec: [167.0, 72.0, -1196.0, 0.0, 45.0]
+  khu6:
+    name: 'Khu 6'
+    world: Duel
+    enabled: true
+    min: [281, 62, -1244]
+    max: [332, 84, -1149]
+    spawn1: [307.0, 62.0, -1233.5, 0.0, 0.0]
+    spawn2: [307.0, 62.0, -1157.5, 180.0, 0.0]
+    spec: [307.0, 72.0, -1196.0, 0.0, 45.0]
+  khu7:
+    name: 'Khu 7'
+    world: Duel
+    enabled: true
+    min: [1, 62, -270]
+    max: [52, 84, -175]
+    spawn1: [27.0, 62.0, -259.5, 0.0, 0.0]
+    spawn2: [27.0, 62.0, -183.5, 180.0, 0.0]
+    spec: [27.0, 72.0, -222.0, 0.0, 45.0]
+  khu8:
+    name: 'Khu 8'
+    world: Duel
+    enabled: true
+    min: [141, 62, -270]
+    max: [192, 84, -175]
+    spawn1: [167.0, 62.0, -259.5, 0.0, 0.0]
+    spawn2: [167.0, 62.0, -183.5, 180.0, 0.0]
+    spec: [167.0, 72.0, -222.0, 0.0, 45.0]
+  khu9:
+    name: 'Khu 9'
+    world: Duel
+    enabled: true
+    min: [281, 62, -270]
+    max: [332, 84, -175]
+    spawn1: [307.0, 62.0, -259.5, 0.0, 0.0]
+    spawn2: [307.0, 62.0, -183.5, 180.0, 0.0]
+    spec: [307.0, 72.0, -222.0, 0.0, 45.0]
+  khu10:
+    name: 'Khu 10'
+    world: Duel
+    enabled: true
+    min: [1, 62, -96]
+    max: [52, 84, -1]
+    spawn1: [27.0, 62.0, -85.5, 0.0, 0.0]
+    spawn2: [27.0, 62.0, -9.5, 180.0, 0.0]
+    spec: [27.0, 72.0, -48.0, 0.0, 45.0]
+  khu11:
+    name: 'Khu 11'
+    world: Duel
+    enabled: true
+    min: [141, 62, -96]
+    max: [192, 84, -1]
+    spawn1: [167.0, 62.0, -85.5, 0.0, 0.0]
+    spawn2: [167.0, 62.0, -9.5, 180.0, 0.0]
+    spec: [167.0, 72.0, -48.0, 0.0, 45.0]
+  khu12:
+    name: 'Khu 12'
+    world: Duel
+    enabled: true
+    min: [281, 62, -96]
+    max: [332, 84, -1]
+    spawn1: [307.0, 62.0, -85.5, 0.0, 0.0]
+    spawn2: [307.0, 62.0, -9.5, 180.0, 0.0]
+    spec: [307.0, 72.0, -48.0, 0.0, 45.0]

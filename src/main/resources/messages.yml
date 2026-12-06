@@ -1,0 +1,107 @@
+# GenDuel - messages.yml. Chuỗi rỗng '' = không gửi. Placeholder ghi cạnh từng dòng.
+prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8) '
+
+player-only: '&#FF6B6BLệnh này chỉ dùng trong game'
+no-permission: '&#FF6B6B✘ Bạn không có quyền làm việc này'
+# %player%
+player-not-found: '&#FF6B6B✘ Không tìm thấy người chơi &f%player%'
+help:
+  - '&#FFD166Duel 1v1 &8- &7chết không mất đồ'
+  - '&f/duel invite <người chơi> &7- mời đấu'
+  - '&f/duel accept <người chơi> &7- chấp nhận lời mời'
+  - '&f/duel deny <người chơi> &7- từ chối lời mời'
+  - '&f/duel cancel <người chơi> &7- huỷ lời mời đã gửi'
+  - '&f/duel spec <người chơi> &7- xem trận của người đó'
+  - '&f/duel leave &7- thoát xem trận'
+  - '&f/duel toggle &7- bật / tắt nhận lời mời'
+
+# ---------------------------------------------------------------- mời
+invite-self: '&#FF6B6B✘ Không thể tự mời chính mình'
+# %player%
+invite-sent: '&#7CFC9A✔ Đã gửi lời mời duel tới &f%player%&#7CFC9A, hết hạn sau &f%time%'
+invite-again: '&#FFD166(!) Đã gửi lại lời mời tới &f%player%&#FFD166, hết hạn sau &f%time%'
+# người nhận. %player% %time%
+invite-received: '&#FFD166(!) &f%player% &#FFD166mời bạn duel 1v1 &7(chết không mất đồ, hết hạn sau %time%)'
+invite-accept-button: '&#7CFC9A[Chấp nhận]'
+invite-accept-hover: '&7Bấm để chấp nhận &8(&f/duel accept %player%&8)'
+invite-deny-button: '&#FF6B6B[Từ chối]'
+invite-deny-hover: '&7Bấm để từ chối &8(&f/duel deny %player%&8)'
+invite-off: '&#FF6B6B✘ &f%player% &#FF6B6Bđang tắt nhận lời mời duel'
+invite-none: '&#FF6B6B✘ Không có lời mời duel nào từ &f%player%'
+invite-none-sent: '&#FF6B6B✘ Bạn chưa mời &f%player%'
+invite-denied: '&#FF6B6B✘ Đã từ chối lời mời của &f%player%'
+invite-denied-other: '&#FF6B6B✘ &f%player% &#FF6B6Bđã từ chối lời mời duel của bạn'
+invite-cancelled: '&#FFD166(!) Đã huỷ lời mời tới &f%player%'
+invite-cancelled-other: '&#FFD166(!) &f%player% &#FFD166đã huỷ lời mời duel'
+invite-expired: '&#FFD166(!) Lời mời duel tới &f%player% &#FFD166đã hết hạn'
+invite-expired-other: '&#FFD166(!) Lời mời duel của &f%player% &#FFD166đã hết hạn'
+toggle-on: '&#7CFC9A✔ Đã bật nhận lời mời duel'
+toggle-off: '&#FF6B6B✘ Đã tắt nhận lời mời duel'
+
+# ---------------------------------------------------------------- kiểm tra
+self-busy: '&#FF6B6B✘ Bạn đang trong trận hoặc đang xem trận'
+other-busy: '&#FF6B6B✘ &f%player% &#FF6B6Bđang trong trận hoặc đang xem trận'
+# %seconds%
+self-combat: '&#FF6B6B✘ Không dùng được khi đang combat. Thử lại sau &f%seconds% giây'
+other-combat: '&#FF6B6B✘ &f%player% &#FF6B6Bđang combat, chưa duel được'
+no-arena: '&#FF6B6B✘ Hiện đã hết khu đấu trống, hãy thử lại sau'
+other-offline: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông còn online'
+self-dead: '&#FF6B6B✘ Không dùng được lúc này'
+
+# ---------------------------------------------------------------- đếm ngược
+# %player% (đối thủ) %seconds% %arena%
+countdown-start: '&#7FDBFF(!) Trận với &f%player% &#7FDBFFbắt đầu sau &f%seconds% giây&#7FDBFF. Hãy chuẩn bị!'
+countdown-title:
+  title: '&#7FDBFF%seconds%'
+  subtitle: '&7Chuẩn bị duel với &f%player%'
+# %player% (người làm huỷ) / %reason%
+countdown-cancel: '&#FF6B6B✘ Trận đã bị huỷ: %reason%'
+cancel-reason-combat: '&f%player% &#FF6B6Bvào combat'
+cancel-reason-quit: '&f%player% &#FF6B6Bđã thoát game'
+cancel-reason-dead: '&f%player% &#FF6B6Bđã chết'
+cancel-reason-admin: '&#FF6B6Bbị admin dừng'
+fight-start: '&#7CFC9A✔ Bắt đầu! Hạ &f%player% &#7CFC9Atrong &f%time% &#7CFC9Ađể thắng'
+fight-start-title:
+  title: '&#FF8A8ADuel!'
+  subtitle: '&7Đối thủ: &f%player%'
+
+# ---------------------------------------------------------------- chat tổng
+# %player1% %player2% %arena%
+broadcast-start: '&#FFD166(!) &f%player1% &#FFD166và &f%player2% &#FFD166đang duel tại &f%arena%'
+broadcast-spec-button: '&#7FDBFF[Theo dõi]'
+broadcast-spec-hover: '&7Bấm để xem trận &8(&f/duel spec %player1%&8)'
+broadcast-spec-hint: '&7hoặc gõ &f/duel spec <người chơi> &7để xem'
+# %winner% %loser% %time% %arena%
+broadcast-win: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%time%)'
+broadcast-win-quit: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%loser% thoát game)'
+# %player1% %player2% %time%
+broadcast-draw: '&#BFC7D5(!) Trận duel giữa &f%player1% &#BFC7D5và &f%player2% &#BFC7D5hoà sau &f%time% &#BFC7D5vì không ai hạ được ai'
+
+# ---------------------------------------------------------------- kết quả (cho người đấu)
+win-title:
+  title: '&#7CFC9AChiến thắng'
+  subtitle: '&7Hạ &f%player%'
+lose-title:
+  title: '&#FF6B6BThất bại'
+  subtitle: '&7Bị &f%player% &7hạ'
+draw-title:
+  title: '&#BFC7D5Hoà'
+  subtitle: '&7Hết thời gian'
+returned: '&#7CFC9A✔ Đã về chỗ cũ, đồ và máu được trả lại như trước trận'
+admin-stopped: '&#FFD166(!) Trận đã bị admin dừng, không tính thắng thua'
+# vào lại game sau khi server tắt giữa trận / giữa lúc xem
+restored-join: '&#7CFC9A✔ Trận / lúc xem trước đó đã bị gián đoạn, bạn đã được trả về chỗ cũ'
+
+# ---------------------------------------------------------------- xem trận
+spec-none: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông ở trong trận nào'
+spec-joined: '&#7CFC9A✔ Đang xem &f%player1% &#7CFC9Avs &f%player2%&#7CFC9A. Gõ &f/duel leave &#7CFC9Ađể thoát'
+spec-left: '&#7CFC9A✔ Đã thoát xem trận'
+spec-not: '&#FF6B6B✘ Bạn không xem trận nào'
+spec-bound: '&#FF6B6B✘ Không thể ra khỏi khu đấu'
+spec-target: '&#FF6B6B✘ Chỉ xem được 2 người trong trận'
+
+# ---------------------------------------------------------------- trong trận
+command-blocked: '&#FF6B6B✘ Không dùng được lệnh này khi đang duel / đang xem'
+# bossbar. %player1% %player2% %left%
+bossbar: '&#FFD166%player1% &7vs &#FFD166%player2% &8- &fcòn %left%'
+bossbar-countdown: '&#7FDBFFChuẩn bị &8- &f%seconds% giây'
