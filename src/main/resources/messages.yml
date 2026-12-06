@@ -13,6 +13,7 @@ help:
   - '&f/duel cancel <người chơi> &7- huỷ lời mời đã gửi'
   - '&f/duel spec <người chơi> &7- xem trận của người đó'
   - '&f/duel leave &7- thoát xem trận'
+  - '&f/duel surrender &7- đầu hàng (thua, không mất đồ)'
   - '&f/duel toggle &7- bật / tắt nhận lời mời'
 
 # ---------------------------------------------------------------- mời
@@ -60,6 +61,7 @@ cancel-reason-combat: '&f%player% &#FF6B6Bvào combat'
 cancel-reason-quit: '&f%player% &#FF6B6Bđã thoát game'
 cancel-reason-dead: '&f%player% &#FF6B6Bđã chết'
 cancel-reason-admin: '&#FF6B6Bbị admin dừng'
+cancel-reason-surrender: '&f%player% &#FF6B6Bđã đầu hàng'
 fight-start: '&#7CFC9A✔ Bắt đầu! Hạ &f%player% &#7CFC9Atrong &f%time% &#7CFC9Ađể thắng'
 fight-start-title:
   title: '&#FF8A8ADuel!'
@@ -73,6 +75,7 @@ broadcast-spec-hover: '&7Bấm để xem trận &8(&f/duel spec %player1%&8)'
 broadcast-spec-hint: '&7hoặc gõ &f/duel spec <người chơi> &7để xem'
 # %winner% %loser% %time% %arena%
 broadcast-win: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%time%)'
+broadcast-win-surrender: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%loser% đầu hàng, %time%)'
 broadcast-win-quit: '&#7CFC9A(!) &f%winner% &#7CFC9Ađã thắng &f%loser% &#7CFC9Atrong trận duel &7(%loser% thoát game)'
 # %player1% %player2% %time%
 broadcast-draw: '&#BFC7D5(!) Trận duel giữa &f%player1% &#BFC7D5và &f%player2% &#BFC7D5hoà sau &f%time% &#BFC7D5vì không ai hạ được ai'
@@ -84,6 +87,9 @@ win-title:
 lose-title:
   title: '&#FF6B6BThất bại'
   subtitle: '&7Bị &f%player% &7hạ'
+surrender-title:
+  title: '&#FF6B6BĐầu hàng'
+  subtitle: '&7Bạn đã đầu hàng &f%player%'
 draw-title:
   title: '&#BFC7D5Hoà'
   subtitle: '&7Hết thời gian'
@@ -94,6 +100,9 @@ restored-join: '&#7CFC9A✔ Trận / lúc xem trước đó đã bị gián đo�
 
 # ---------------------------------------------------------------- xem trận
 spec-none: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông ở trong trận nào'
+surrender-none: '&#FF6B6B✘ Bạn không ở trong trận duel nào'
+# %player% = đối thủ
+surrender-done: '&#BFC7D5Bạn đã đầu hàng &f%player%&#BFC7D5. Đồ vẫn được trả lại như trước trận'
 spec-joined: '&#7CFC9A✔ Đang xem &f%player1% &#7CFC9Avs &f%player2%&#7CFC9A. Gõ &f/duel leave &#7CFC9Ađể thoát'
 spec-left: '&#7CFC9A✔ Đã thoát xem trận'
 spec-not: '&#FF6B6B✘ Bạn không xem trận nào'

@@ -5,6 +5,7 @@ import com.dex.genduel.GenDuelPlugin;
 import com.dex.genduel.duel.DuelService;
 import com.dex.genduel.duel.Match;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
@@ -20,6 +21,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerGameModeChangeEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -234,6 +236,24 @@ public final class DuelListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onInteractPlayer(PlayerInteractEntityEvent e) {
         if (e.getRightClicked() instanceof Player && duels().arenaOf(e.getPlayer().getUniqueId()) != null) {
+            e.setCancelled(true);
+        }
+    }
+
+    /**
+     * Spectators stay in SPECTATOR and fighters in SURVIVAL while in the arena: world gamemode plugins (Multiverse
+     * enforce, per-world modes) would put a member in survival/adventure (seen but untouchable) on entering world Duel.
+     * Leaving clears the maps before the old mode comes back, so that change goes through.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onGameMode(PlayerGameModeChangeEvent e) {
+        UUID id = e.getPlayer().getUniqueId();
+        if (duels().watchOf(id) != null) {
+            if (e.getNewGameMode() != GameMode.SPECTATOR) e.setCancelled(true);
+            return;
+        }
+        Match m = duels().fightOf(id);
+        if (m != null && m.state() != Match.State.COUNTDOWN && e.getNewGameMode() != GameMode.SURVIVAL) {
             e.setCancelled(true);
         }
     }

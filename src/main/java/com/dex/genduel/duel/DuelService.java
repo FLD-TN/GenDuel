@@ -38,7 +38,7 @@ public final class DuelService {
 
     public static final String META = "genpvp-duel";
 
-    public enum End { KILL, QUIT, TIME, ADMIN }
+    public enum End { KILL, QUIT, SURRENDER, TIME, ADMIN }
 
     private final GenDuelPlugin plugin;
     /** target -> (sender -> expires at ms) */
@@ -440,7 +440,12 @@ public final class DuelService {
         } else {
             String w = m.nameOf(winner);
             String l = m.nameOf(loser);
-            if (bc) broadcast(how == End.QUIT ? "broadcast-win-quit" : "broadcast-win", "winner", w, "loser", l,
+            String key = switch (how) {
+                case QUIT -> "broadcast-win-quit";
+                case SURRENDER -> "broadcast-win-surrender";
+                default -> "broadcast-win";
+            };
+            if (bc) broadcast(key, "winner", w, "loser", l,
                     "time", time, "arena", m.arena.name());
             Player wp = Bukkit.getPlayer(winner);
             if (wp != null) {
@@ -448,8 +453,8 @@ public final class DuelService {
                 wp.playSound(wp.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1f);
             }
             Player lp = Bukkit.getPlayer(loser);
-            if (lp != null && how == End.KILL) {
-                msg().title(lp, "lose-title", "player", w);
+            if (lp != null && (how == End.KILL || how == End.SURRENDER)) {
+                msg().title(lp, how == End.SURRENDER ? "surrender-title" : "lose-title", "player", w);
                 // out of the damage event first
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (lp.isOnline() && !lp.isDead()) restoreFighter(lp, true);
@@ -520,6 +525,21 @@ public final class DuelService {
         if (m.state == Match.State.FIGHT) end(m, m.other(p.getUniqueId()), how);
     }
 
+    /** /duel surrender: the fight is lost (nothing is taken); during the countdown the match is called off. */
+    public void surrender(Player p) {
+        Match m = fighting.get(p.getUniqueId());
+        if (m == null || m.state == Match.State.ENDED) {
+            msg().send(p, "surrender-none");
+            return;
+        }
+        if (m.state == Match.State.COUNTDOWN) {
+            cancelCountdown(m, "cancel-reason-surrender", p.getName());
+            return;
+        }
+        msg().send(p, "surrender-done", "player", m.nameOf(m.other(p.getUniqueId())));
+        end(m, m.other(p.getUniqueId()), End.SURRENDER);
+    }
+
     public void stop(Match m) {
         if (m.state == Match.State.COUNTDOWN) cancelCountdown(m, "cancel-reason-admin", "");
         else if (m.state == Match.State.FIGHT) end(m, null, End.ADMIN);
@@ -580,6 +600,14 @@ public final class DuelService {
         me.closeInventory();
         teleport(me, to);
         me.setGameMode(GameMode.SPECTATOR);
+        // world gamemode plugins (Multiverse...) set the mode a tick after a world change: set it again
+        for (long t : new long[]{1L, 5L, 20L}) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (watching.get(me.getUniqueId()) == m && me.isOnline() && me.getGameMode() != GameMode.SPECTATOR) {
+                    me.setGameMode(GameMode.SPECTATOR);
+                }
+            }, t);
+        }
         if (m.bar != null) me.showBossBar(m.bar);
         msg().send(me, "spec-joined", "player1", m.nameA, "player2", m.nameB);
     }

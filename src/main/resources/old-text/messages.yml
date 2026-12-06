@@ -1,0 +1,10 @@
+# Texts replaced by a later release: a server line still equal to one of these takes the jar's new text.
+help:
+  - '&#FFD166Duel 1v1 &8- &7chết không mất đồ'
+  - '&f/duel invite <người chơi> &7- mời đấu'
+  - '&f/duel accept <người chơi> &7- chấp nhận lời mời'
+  - '&f/duel deny <người chơi> &7- từ chối lời mời'
+  - '&f/duel cancel <người chơi> &7- huỷ lời mời đã gửi'
+  - '&f/duel spec <người chơi> &7- xem trận của người đó'
+  - '&f/duel leave &7- thoát xem trận'
+  - '&f/duel toggle &7- bật / tắt nhận lời mời'

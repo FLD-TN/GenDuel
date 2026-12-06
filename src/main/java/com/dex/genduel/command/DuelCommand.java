@@ -17,7 +17,7 @@ import java.util.Locale;
 /** /duel invite|accept|deny|cancel|spec|leave|toggle, /duel <player> = invite. */
 public final class DuelCommand implements CommandExecutor, TabCompleter {
 
-    private static final List<String> SUBS = List.of("invite", "accept", "deny", "cancel", "spec", "leave", "toggle", "help");
+    private static final List<String> SUBS = List.of("invite", "accept", "deny", "cancel", "spec", "leave", "surrender", "toggle", "help");
 
     private final GenDuelPlugin plugin;
 
@@ -42,6 +42,7 @@ public final class DuelCommand implements CommandExecutor, TabCompleter {
             case "help" -> plugin.messages().send(p, "help");
             case "leave", "quit" -> d.leaveSpec(p, true);
             case "toggle" -> d.toggle(p);
+            case "surrender", "dauhang", "ff", "giveup" -> d.surrender(p);
             case "accept", "deny" -> {
                 if (arg == null) {
                     // one invite: no name needed
