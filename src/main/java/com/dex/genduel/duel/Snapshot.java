@@ -8,19 +8,18 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Where a player stood and what they had before a duel (fighter: everything; spectator: place + game mode only).
+ * Where a player stood and their state before a duel (fighter: level, health, food, effects - not the inventory;
+ * spectator: place + game mode only).
  * Saved to data/restore/<uuid>.yml at once, so a crash / stop mid-duel still gives it back on the next join.
  */
 public final class Snapshot {
@@ -30,7 +29,6 @@ public final class Snapshot {
     final double x, y, z;
     final float yaw, pitch;
     final GameMode mode;
-    ItemStack[] contents;
     int level;
     float exp;
     double health;
@@ -57,9 +55,6 @@ public final class Snapshot {
 
     public static Snapshot fighter(Player p) {
         Snapshot s = new Snapshot(true, p.getLocation(), p.getGameMode());
-        ItemStack[] c = p.getInventory().getContents();
-        s.contents = new ItemStack[c.length];
-        for (int i = 0; i < c.length; i++) s.contents[i] = c[i] == null ? null : c[i].clone();
         s.level = p.getLevel();
         s.exp = p.getExp();
         s.health = p.getHealth();
@@ -80,14 +75,13 @@ public final class Snapshot {
         return new Location(w, x, y, z, yaw, pitch);
     }
 
-    /** Puts the player back: state first, then the place. */
+    /**
+     * Puts the player back: state first, then the place. The inventory is NOT given back (owner 17/12/2026): what was
+     * used in the fight (vouchers, potions, golden apples, totems...) stays used, else a one-use voucher used in a duel
+     * came back and could be sold. Nothing is lost by dying: a death in a duel keeps the inventory.
+     */
     public void restore(Player p) {
         if (full) {
-            p.getInventory().clear();
-            ItemStack[] c = new ItemStack[p.getInventory().getSize()];
-            for (int i = 0; i < c.length && i < contents.length; i++) c[i] = contents[i];
-            p.getInventory().setContents(c);
-            p.setItemOnCursor(null);
             p.setLevel(level);
             p.setExp(exp);
             for (PotionEffect e : p.getActivePotionEffects()) p.removePotionEffect(e.getType());
@@ -98,7 +92,6 @@ public final class Snapshot {
             p.setFoodLevel(food);
             p.setSaturation(saturation);
             p.setFireTicks(fire);
-            p.updateInventory();
         }
         p.setFallDistance(0);
         p.teleport(location());
@@ -119,11 +112,7 @@ public final class Snapshot {
         y.set("pitch", (double) pitch);
         y.set("mode", mode.name());
         if (full) {
-            List<String> items = new ArrayList<>();
-            for (ItemStack it : contents) {
-                items.add(it == null || it.getType().isAir() ? "" : Base64.getEncoder().encodeToString(it.serializeAsBytes()));
-            }
-            y.set("items", items);
+            // the inventory is not given back any more (see restore), so it is not written either
             y.set("level", level);
             y.set("exp", (double) exp);
             y.set("health", health);
@@ -154,17 +143,7 @@ public final class Snapshot {
         Snapshot s = new Snapshot(y.getBoolean("full"), y.getString("world", ""), y.getDouble("x"), y.getDouble("y"),
                 y.getDouble("z"), (float) y.getDouble("yaw"), (float) y.getDouble("pitch"), mode);
         if (s.full) {
-            List<String> items = y.getStringList("items");
-            s.contents = new ItemStack[items.size()];
-            for (int i = 0; i < items.size(); i++) {
-                String b = items.get(i);
-                if (b == null || b.isEmpty()) continue;
-                try {
-                    s.contents[i] = ItemStack.deserializeBytes(Base64.getDecoder().decode(b));
-                } catch (RuntimeException e) {
-                    Bukkit.getLogger().warning("[GenDuel] Broken item " + i + " in restore file of " + id);
-                }
-            }
+            // 'items' of an older file is ignored: the inventory is not given back (see restore)
             s.level = y.getInt("level");
             s.exp = (float) y.getDouble("exp");
             s.health = y.getDouble("health", 20);

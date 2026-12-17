@@ -29,7 +29,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Invites, matches and spectators. A fighter's inventory, level, health, food and effects are saved when they enter
+ * Invites, matches and spectators. A fighter's level, health, food and effects (not the inventory) are saved when they enter
  * the arena and given back as they were when they leave it (dying costs nothing); cooldowns of other plugins (pets,
  * items, GenCombat) are not touched. Metadata {@value #META} (match id) marks fighters: GenCombat / GenClans let two
  * players of the same match hit each other and skip combat-log punishment, kill stats skip it.

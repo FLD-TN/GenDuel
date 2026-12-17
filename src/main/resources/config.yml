@@ -40,6 +40,6 @@ protect:
   fire: true
   # mob không tự sinh trong world Duel
   mob-spawn: true
-  # không vứt đồ trong world Duel (đồ được trả lại cuối trận nên không cho vứt / nhặt)
+  # không vứt / nhặt đồ trong world Duel
   item-drop: true
   item-pickup: true

@@ -64,10 +64,13 @@ public final class Yaml {
         } catch (IOException | InvalidConfigurationException e) {
             return;
         }
-        for (String k : o.getKeys(true)) {
-            if (o.isConfigurationSection(k) || !own.isSet(k)) continue;
+        for (String ok : o.getKeys(true)) {
+            if (o.isConfigurationSection(ok)) continue;
+            // 'key@2', 'key@3'...: one more old text of the same key (a key replaced in two releases)
+            String k = ok.replaceFirst("@\\d+$", "");
+            if (!own.isSet(k)) continue;
             Object now = own.get(k);
-            Object was = o.get(k);
+            Object was = o.get(ok);
             boolean same = now instanceof java.util.List<?> l && was instanceof java.util.List<?> w
                     ? l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList())
                     : String.valueOf(now).equals(String.valueOf(was));
