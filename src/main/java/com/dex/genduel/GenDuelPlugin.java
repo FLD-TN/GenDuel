@@ -28,6 +28,7 @@ public final class GenDuelPlugin extends JavaPlugin {
     private Messages messages;
     private Arenas arenas;
     private DuelService duels;
+    private com.dex.genduel.listener.ItemGuard itemGuard;
 
     @Override
     public void onEnable() {
@@ -41,6 +42,8 @@ public final class GenDuelPlugin extends JavaPlugin {
         duels.start();
         Bukkit.getPluginManager().registerEvents(new DuelListener(this), this);
         Bukkit.getPluginManager().registerEvents(new WorldProtect(this), this);
+        itemGuard = new com.dex.genduel.listener.ItemGuard(this);
+        Bukkit.getPluginManager().registerEvents(itemGuard, this);
         DuelCommand dc = new DuelCommand(this);
         Objects.requireNonNull(getCommand("duel")).setExecutor(dc);
         Objects.requireNonNull(getCommand("duel")).setTabCompleter(dc);
@@ -80,6 +83,7 @@ public final class GenDuelPlugin extends JavaPlugin {
 
     public void reloadAll() {
         reloadConfig();
+        if (itemGuard != null) itemGuard.reload();
         loadWorld();
         messages = new Messages(Yaml.load(this, "messages.yml"));
         arenas.load();

@@ -26,6 +26,36 @@ bossbar: true
 # Khi đang đấu / đang xem chỉ dùng được các lệnh này (genduel.bypass dùng được hết)
 allowed-commands: [duel, msg, tell, w, m, r, reply, whisper, helpop, report]
 
+# Túi đồ được trả lại như trước trận (táo vàng, thuốc, buff, bùa dùng trong trận được hoàn lại).
+# Vì vậy các vật phẩm cho thứ dùng lâu dài KHÔNG dùng được khi đang duel (chuột phải / ăn uống):
+# phiếu rank, danh hiệu, trim, kit, hộp quà, chìa khoá rương... (genduel.bypass dùng được hết)
+# Mỗi dòng là dữ liệu trên vật phẩm: plugin:key (có key là chặn), plugin:key=giá trị, plugin:* (mọi vật phẩm của plugin)
+blocked-items:
+  - genshop:rank-voucher          # phiếu rank
+  - gencosmetic:voucher           # phiếu danh hiệu, trim, cosmetic
+  - genvoucher:id                 # phiếu / hộp quà GenVoucher (kit...)
+  - gencolor:voucher              # phiếu màu chat / tên
+  - geneffects:voucher            # phiếu hiệu ứng / emote
+  - genenchant:skin-voucher       # phiếu skin vũ khí
+  - genenchant:limit-book         # Sách Phá Giới Hạn
+  - genparkour:voucher            # phiếu parkour
+  - genpets:box                   # Hộp Bùa Ngẫu Nhiên
+  - gencore:kind=OFFLINE_TOKEN
+  - gencore:kind=OFFLINE_UPGRADE
+  - gencore:kind=SELL_WAND
+  - gencore:kind=ENCHANT_BOOK
+  - gencore:kind=MENU
+  - gencore:kind=BOMB
+  - gencore:kind=TACTICAL         # trừ các món trong allowed-items
+  - excellentcrates:*             # rương, chìa khoá rương
+  - crazyenvoys:*                 # pháo hiệu envoy
+# Ngoại lệ: dùng được dù khớp blocked-items
+allowed-items:
+  - gencore:id=christmas-cookie
+  - gencore:id=xe-truot-tuyet
+# Không mở được menu nào khi đang duel (shop, bán đồ, kho, phím G...): đồ bán / gửi đi sẽ bị trả lại cuối trận
+block-menus: true
+
 # Lớp chặn của world Duel (ngoài region của bạn). genduel.build bỏ qua lớp này
 protect:
   block-break: true
@@ -40,6 +70,6 @@ protect:
   fire: true
   # mob không tự sinh trong world Duel
   mob-spawn: true
-  # không vứt / nhặt đồ trong world Duel
+  # không vứt / nhặt đồ trong world Duel (đồ được trả lại cuối trận)
   item-drop: true
   item-pickup: true

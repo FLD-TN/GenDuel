@@ -96,16 +96,16 @@ surrender-title:
 draw-title:
   title: '&#BFC7D5Hoà'
   subtitle: '&7Hết thời gian'
-returned: '&#7CFC9A✔ Đã về chỗ cũ, máu và hiệu ứng được trả lại như trước trận. Đồ đã dùng trong trận không được hoàn lại'
+returned: '&#7CFC9A✔ Đã về chỗ cũ, đồ và máu được trả lại như trước trận'
 admin-stopped: '&#FFD166(!) Trận đã bị admin dừng, không tính thắng thua'
 # vào lại game sau khi server tắt giữa trận / giữa lúc xem
-restored-join: '&#7CFC9A✔ Trận duel / lúc xem trận bị dừng vì server tắt (trận tính hoà). Bạn đã được trả về chỗ cũ'
+restored-join: '&#7CFC9A✔ Trận duel / lúc xem trận bị dừng vì server tắt (trận tính hoà). Bạn đã được trả về chỗ cũ với đồ như trước trận'
 
 # ---------------------------------------------------------------- xem trận
 spec-none: '&#FF6B6B✘ &f%player% &#FF6B6Bkhông ở trong trận nào'
 surrender-none: '&#FF6B6B✘ Bạn không ở trong trận duel nào'
 # %player% = đối thủ
-surrender-done: '&#BFC7D5Bạn đã đầu hàng &f%player%&#BFC7D5. Bạn không mất đồ'
+surrender-done: '&#BFC7D5Bạn đã đầu hàng &f%player%&#BFC7D5. Đồ vẫn được trả lại như trước trận'
 spec-joined: '&#7CFC9A✔ Đang xem &f%player1% &#7CFC9Avs &f%player2%&#7CFC9A. Gõ &f/duel leave &#7CFC9Ađể thoát'
 spec-left: '&#7CFC9A✔ Đã thoát xem trận'
 spec-disabled: '&#FF6B6B✘ Tính năng xem trận đang tạm tắt'
@@ -115,6 +115,8 @@ spec-target: '&#FF6B6B✘ Chỉ xem được 2 người trong trận'
 
 # ---------------------------------------------------------------- trong trận
 command-blocked: '&#FF6B6B✘ Không dùng được lệnh này khi đang duel / đang xem'
+item-blocked: '&#FF6B6B✘ Không dùng được vật phẩm này khi đang duel. Dùng lại sau khi hết trận'
+menu-blocked: '&#FF6B6B✘ Không mở được menu khi đang duel. Mở lại sau khi hết trận'
 # bossbar. %player1% %player2% %left%
 bossbar: '&#FFD166%player1% &7vs &#FFD166%player2% &8- &fcòn %left%'
 bossbar-countdown: '&#7FDBFFChuẩn bị &8- &f%seconds% giây'

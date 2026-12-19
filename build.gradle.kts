@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.dex"
-version = "0.1.4"
+version = "0.1.5"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)

@@ -13,3 +13,7 @@ invite-none: '&#FF6B6B✘ Không có lời mời duel nào từ &f%player%'
 returned: '&#7CFC9A✔ Đã về chỗ cũ, đồ và máu được trả lại như trước trận'
 restored-join@2: '&#7CFC9A✔ Trận duel / lúc xem trận bị dừng vì server tắt (trận tính hoà). Bạn đã được trả về chỗ cũ với đồ như trước trận'
 surrender-done: '&#BFC7D5Bạn đã đầu hàng &f%player%&#BFC7D5. Đồ vẫn được trả lại như trước trận'
+# 0.1.4 (đồ không được trả lại) -> 0.1.5 trả lại đồ như cũ
+returned@2: '&#7CFC9A✔ Đã về chỗ cũ, máu và hiệu ứng được trả lại như trước trận. Đồ đã dùng trong trận không được hoàn lại'
+restored-join@3: '&#7CFC9A✔ Trận duel / lúc xem trận bị dừng vì server tắt (trận tính hoà). Bạn đã được trả về chỗ cũ'
+surrender-done@2: '&#BFC7D5Bạn đã đầu hàng &f%player%&#BFC7D5. Bạn không mất đồ'
